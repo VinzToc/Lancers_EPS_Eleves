@@ -1,4 +1,4 @@
-/* app-eleve.js — version élève de « Lancers EPS » (portail Applis EPS Élèves). Identifiant d'application : "lancers" (identique à la version professeur).
+/* app-eleve.js — version élève de « Lancers EPS » (portail MesAppsEPS Élève). Identifiant d'application : "lancers" (identique à la version professeur).
    Barème par défaut uniquement (aucun paramétrage). Identification et sauvegarde via eleve-core.js (base locale « EPSEleves »). */
 const APP_ID='lancers';
 const $=s=>document.querySelector(s),esc=LS.esc;
