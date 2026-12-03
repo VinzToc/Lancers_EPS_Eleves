@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.4.0",
+  "date": "2026-12-03",
+  "titre": "Mon bilan de séance en QR code",
+  "items": [
+   "Mes résultats : « Mon bilan de séance pour mon professeur » affiche un QR code (mes performances + la prévision de mon M3) que le professeur scanne pour les récupérer."
+  ]
+ },
+ {
   "v": "1.3.0",
   "date": "2026-12-03",
   "items": [
