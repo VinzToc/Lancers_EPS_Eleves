@@ -1,5 +1,13 @@
 [
  {
+  "v": "1.3.0",
+  "date": "2026-12-03",
+  "items": [
+   "Le professeur peut t'envoyer son barème par QR code : bouton « Scanner le QR du professeur » (caméra, photo ou code collé).",
+   "Ce barème est propre à l'application : « Barème par défaut » le remet à zéro."
+  ]
+ },
+ {
   "v": "1.2.8",
   "date": "2026-11-30",
   "items": [
