@@ -43,13 +43,12 @@ function bilanInfo(){const d=$('#bDate').value,L=d?BILAN.dujour(LIG,d):[];
  $('#bInfo').textContent=L.length?L.map(([i,l])=>`${l['Épreuve']} : M3 ${LS.fmt(l.M3_m)} m`+(l['Prévision_m']?` · prévu ${LS.fmt(l['Prévision_m'])} m`:' · sans prévision')).join('  |  '):'Enregistre d’abord une saisie (onglet Saisie).'}
 $('#bDate').onchange=bilanInfo;
 $('#bQR').onclick=()=>{if(!cur)return;const t=BILAN.encoder(cur,$('#bDate').value,LIG);if(!t)return;
- let svg;try{svg=QRT.svg(t)}catch(e){return}
  const code=QRT.pack(t),ov=document.createElement('div');ov.className='qr-ov';
- ov.innerHTML=`<div class="qr-box"><h3>Mon bilan du ${esc($('#bDate').value.split('-').reverse().join('/'))}</h3><p style="margin:0;color:#333">${esc(cur.prenom+' '+cur.nom.toUpperCase())}${cur.classe?' · '+esc(cur.classe):''} — montre ce QR à ton professeur.</p><div class="qrbig">${svg}</div>
+ ov.innerHTML=`<div class="qr-box"><h3>Mon bilan du ${esc($('#bDate').value.split('-').reverse().join('/'))}</h3><p style="margin:0;color:#333">${esc(cur.prenom+' '+cur.nom.toUpperCase())}${cur.classe?' · '+esc(cur.classe):''} — montre ce QR à ton professeur.</p><div class="qrbig"></div>
   <details><summary>Code texte (si le professeur n’a pas de caméra)</summary><div class="code">${esc(code)}</div><div class="qr-row" style="margin-top:8px"><button class="btn" data-q="copy">Copier le code</button></div></details>
   <button class="btn b" data-q="close">Fermer</button></div>`;
- document.body.appendChild(ov);
- ov.addEventListener('click',async e=>{const b=e.target.closest('[data-q]');if(e.target===ov||(b&&b.dataset.q==='close'))return ov.remove();
+ document.body.appendChild(ov);const anim=QRT.mount(ov.querySelector('.qrbig'),t,{taille:300});
+ ov.addEventListener('click',async e=>{const b=e.target.closest('[data-q]');if(e.target===ov||(b&&b.dataset.q==='close')){anim.stop();return ov.remove()}
   if(b&&b.dataset.q==='copy'){try{await navigator.clipboard.writeText(code);b.textContent='✅ Copié'}catch(x){b.textContent='Copie impossible : sélectionne le code'}}})};
 function msg(t,ok){const m=$('#rMsg');m.className='rgpd '+(ok?'ok':'ko');m.textContent=t}
 $('#rExp').onclick=async()=>{try{await ELEVE.exporter([APP_ID]);msg('✅ Fichier exporté : remets-le à ton professeur.',true)}catch(e){msg('❌ '+(e&&e.message||e),false)}};

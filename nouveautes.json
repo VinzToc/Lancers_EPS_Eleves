@@ -1,5 +1,12 @@
 [
   {
+    "v": "1.4.3",
+    "date": "2026-12-11",
+    "items": [
+      "Bilan pour le professeur : si le QR est trop gros, une suite de petits QR défile automatiquement (pause / suivant possibles) au lieu d'un code illisible."
+    ]
+  },
+  {
     "v": "1.4.2",
     "date": "2026-12-06",
     "items": [
